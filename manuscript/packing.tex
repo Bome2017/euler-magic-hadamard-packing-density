@@ -1,0 +1,219 @@
+\section{A separated tangent and two finite packing bounds}\label{sec:packing}
+
+Take the representative \(N\) supplied by the class coverage at \(n=2m\ge12\).
+Here \(m\) is even, and the two prescribed transversals are \(J_0(i)=i\)
+and \(J_1(i)=i\mathbin{\mathrm{xor}}1\). All indices start at zero.
+Tile \(N\) by its adjacent row and column pairs. Write \(A,B\) for skew
+matrices with respective upper-pair entries \(a_r,b_c\). A third skew
+matrix \(P\) matches one active row from each row pair with one active row
+of another pair, with signed edge weights of magnitude one. Our proposed
+velocity and signed cell slopes are
+\[
+ W=(A+P)N+NB^t,\qquad s=N\circ W ,
+\]
+where \(\circ\) is entrywise multiplication. It is an orthogonal tangent
+since \(W=(A+P+NB^tN^t/n)N\).
+
+\paragraph{The role of the third rotation.}
+For a tile \(\left(\begin{smallmatrix}x&y\\z&w\end{smallmatrix}\right)\),
+the upper-left slope before the \(P\) contribution is \(xz\,a_r+xy\,b_c\).
+If \(xyzw=+1\), the cells use all four sign choices for the two terms.
+If \(xyzw=-1\), both diagonal cells have the upper-left slope, and the
+other two cells have its negative. Each repetition has its two cells in
+different rows. Exactly one of these rows receives a further signed unit
+from \(P\) at every column. Thus each repeated value splits by one, and a
+gap of at least three between different primary values leaves a gap of at
+least one after all unit corrections.
+
+Call a marked tile \((r,r)\) negative when its four signs have product
+\(-1\). Let \(k\) count the negative marked tiles. On this tile the
+contribution of the two primary rotations to half the sum of the main
+slopes is \(xz\,a_r+xy\,b_r\); for the paired slopes it is the negative
+of this. Both sums vanish individually on each positive marked tile.
+The signs of \(a_r,b_r\) can thus prescribe the signs of the two
+contributions independently. For an auxiliary edge \(e\) with weight
+\(\sigma\), the two half-sum contributions are
+\(\sigma(f_0(N)_e,f_1(N)_e)\), with
+\[
+ f_b(N)_{ij}=\tfrac12\big(N_{i,J_b(i)}N_{j,J_b(i)}
+                         -N_{j,J_b(j)}N_{i,J_b(j)}\big).
+\]
+We use two strengthened finite predicates on the selected local block:
+\begin{enumerate}
+\item At least three of its four marked tiles are negative. When exactly
+three are negative, one such row pair has a negative tile in the column
+pair of the fourth, positive marked tile.
+\item Using one active vertex from each of the four pairs, two signed
+matching edges can realize each integer in \([-2,2]\) as their combined
+\(f_0+f_1\) contribution.
+\end{enumerate}
+For \(n\ge16\), match the \(m-4\) exterior pairs in twos. Choose each edge
+sign to oppose the accumulated \(f_0+f_1\) sum; each unsigned increment
+has magnitude at most two, so the running sum stays in \([-2,2]\).
+Predicate 2 cancels it. At twelve all six marked tiles are negative.
+The edges \((0,2,-1),(4,6,1),(8,10,1)\) have combined sum zero on the
+certified labeling. In either case the auxiliary half sums are
+\((R,-R)\), with \(R\in\mathbb Z\) and \(|R|\le m/2\). Reversing all
+matching weights changes the sign of \(R\).
+
+\paragraph{Signed distinct labels.}
+For \(l\) distinct magnitudes among \(1,3,\ldots,2M-1\), signed sums
+have parity \(l\). We need the following ranges within that parity.
+For \(l=2\), every positive even number up to \(4M-4\) occurs:
+differences yield \(2,4,\ldots,2M-2\), and sums with the largest label
+yield \(2M,2M+2,\ldots,4M-4\). For \(l=3\), \(M\ge4\), every odd
+magnitude up to \(6M-9\) occurs. For \(M=4\), using three of
+\(1,3,5,7\) gives the eight positive odd values through \(15\). For
+\(M>4\) subtract \(2M-1\) from a positive target. A nonzero remainder
+has even magnitude at most \(4M-8\), within the pair range on \(M-1\)
+labels. If the remainder is zero, the original target is available by
+induction on \(M-1\).
+
+For \(M\ge l\ge4\), every target of parity \(l\) and magnitude at most
+\(l(2M-l)-6\) occurs. When \(M=l\), subset sums of the \(M\) labels
+contain every integer in \([3,M^2-3]\). This holds directly for \(M=4\);
+adjoining \(2M+1\) gives the required interval for \(M+1\) by overlap
+with its translate. Twice a subset sum minus \(M^2\) gives the signed
+sum. When \(M>l\), use the largest label with the sign of the target
+(either sign at zero), and use \(l-1\) labels from \(M-1\) for the
+remainder. Their available radius is at least
+\((l-1)(2M-l-1)-6\). This is at least \(2M-1\) and equals
+\(l(2M-l)-6-(2M-1)\), so it covers both endpoints of the required
+remainder range. Negation supplies the opposite signs in all cases.
+
+\paragraph{Balancing the two marked sums.}
+Assign two permutations of the \(m\) odd labels to the row pairs and
+column pairs. Multiply each row magnitude by \(3m\), adding a nonnegative
+correction \(\delta\) to the largest only. Multiply each column magnitude
+by \(3/2\). In the next assignments the signed labels refer to their
+contributions to the marked main half sum, with the tile signs absorbed.
+Put \(a=2m-1\), \(S=k\bmod 2\), and let \(T\) be the largest integer
+of parity \(k\) at most \(-2mS-2R/3\). Set
+\[
+ \delta=-(3mS+R+3T/2),\qquad 0\le\delta<3.
+\]
+For \(k\ge4\) choose the auxiliary sign so that \(\delta\le3/2\):
+\(2\delta\) is the residue of \(-6mS-2R-3S\) in \(\{0,\ldots,5\}\),
+and \(R\) and \(-R\) give opposite residues. For \(k=3\) choose \(R\ge0\).
+
+Put the row label \(+a\) and column label \(-a\) on the same negative
+marked tile. The remaining \(k-1\) negative row and column pairs must
+receive signed labels with sums \(S-a\) and \(T+a\), respectively, from
+the first \(m-1\) magnitudes. For \(k\ge4\) both required magnitudes are
+at most \(2m+m/3+1\), with the requisite parity.
+For \(k=4\) the three-label radius is \(6m-15\); for \(k\ge5\) the
+radius is at least \(8m-30\). Both bounds suffice for \(m\ge6\).
+
+If \(k=3\) we have \(m\ge8\). Place the largest labels at the row pair
+specified by predicate 1. The row remainder \(2-2m\) is in the
+two-label range. The even column remainder \(b=T+a\) satisfies
+\(-3-m/3<b\le-2\). Use \(1,b-1\): \(1-b\le 2m-5\), leaving the label
+\(2m-3\) free. Use it on the indicated positive marked column pair and
+choose its sign so the coarse and fine terms oppose on its negative
+tile in the largest row pair. Complete both permutations with unused
+labels. The main half sum is \(3mS+\delta+3T/2+R=0\) and the other
+half sum is its negative.
+
+Distinct signed coarse labels differ by at least \(6m\), and each
+fine contribution has magnitude at most \(3m-3/2\). Thus two centers
+with different signed coarse labels are at least three apart.
+Within one signed coarse label the distinct signed fine labels are also
+at least three apart. Bijectivity of both label assignments confines
+all repetitions to the negative-tile repetitions already split by \(P\).
+A triangle bound on every slope, including the unit contribution, is
+\(6m^2-1/2+\delta\). On the largest marked tile the two terms oppose.
+For \(k\ge4\), any other tile loses at least three in one of its two
+magnitudes. For \(k=3\), the largest row also has opposing terms at the
+second largest fine magnitude. The saving there and on the largest
+marked tile is at least six relative to the triangle bound. Every
+remaining tile loses at least six from its fine or coarse magnitude.
+We have proved
+\begin{equation}\label{eq:packing-slopes}
+ \min_{c\ne d}|s_c-s_d|\ge1,\qquad
+ \max_c|s_c|\le U=6m^2-2=(3n^2-4)/2 .
+\end{equation}
+The ratio \((n^2-1)/(2U)=(n^2-1)/(3n^2-4)\) exceeds one third.
+Its strict excess will pay for the error in a finite window.
+
+\subsection{A path with both marked sums exact}
+For \(0\le t\le1/1024\) rotate each row pair through the small angle
+\(\frac12\arcsin(2t a_r/U)\), with positive upper skew entry.
+The resulting \(Y_0\) has entry squares exactly
+\(1+2t(N\circ AN)_c/U\). Write \(Y=\exp(V)Y_0\) with
+\(VZ=t(PZ+ZB^t)/U\). The left and right infinitesimal rotations commute,
+so these operations preserve Gram scalar \(n\). All estimates for entries
+use the maximum norm. Directly from the row angles,
+\(\|Y_0-N\|_{\max}\le3t\) and \(\|Y_0\|_{\max}\le2\).
+There is at most one weight from each further layer in each row or column
+that contributes to a cell. Consequently the induced operator norm obeys
+\(v=\|V\|\le5t/n\) and \(\|Y-N\|_{\max}\le5t\). The exponential series
+gives
+\[
+ \|Y-Y_0-VN\|_{\max}\le3tv+2v^2\le20t^2/n,\qquad
+ \|Y-Y_0\|_{\max}\le2v e^v\le11t/n.
+\]
+Expanding \(Y_c^2\) with the mixed term
+\(2(Y_0-N)_c(Y-Y_0)_c\) yields
+\[
+ |Y_c^2-1-2t s_c/U|\le (40+66+121/n)t^2/n\le117t^2/n.
+\]
+Each marked sum therefore differs from \(n\) by at most \(117t^2\).
+
+Use two disjoint edges \(e,f\) with independent gradient columns,
+as certified by propagation. Let \(X=\exp(u_1E_e+u_2E_f)Y\) and
+let \(D_t(u)\) be the two marked sums minus \(n\). The derivative
+\(J=D'_0(0)\) is four times an invertible two-by-two integral matrix
+with entries \(0,\pm1\). In the induced 1-norm
+\(\|J^{-1}\|_1\le1/2\). On \(\|u\|_1\le128t^2\) we have
+\(\|X-N\|_{\max}\le6t\): each correction acts in a single pair with
+entry derivative bounded by two. Since the edges are disjoint, the
+two derivative columns at \(u\) are the corresponding current gradient
+columns. Each entry of \(D'_t(u)-J\) is bounded by
+\(4(12t+36t^2)\le52t\). Thus \(u\mapsto u-J^{-1}D_t(u)\) has Lipschitz
+constant at most \(52t\) and sends zero within \(117t^2\) of zero.
+Since \(117+128\cdot52/1024<128\), it is a contraction of the closed
+ball into itself. The fixed point varies continuously with \(t\) and
+starts at zero. Each squared entry changes by at most \(3\|u\|_1\),
+because each edge derivative is twice a signed two-entry product.
+In particular
+\begin{equation}\label{eq:packing-path}
+ \|X-N\|_{\max}\le6t,\qquad |X_c^2-1-2t s_c/U|\le400t^2 .
+\end{equation}
+The whole path lies in the component of \(N\) in the smooth
+\(1/100\)-box. The construction used the same label for all \(t\).
+
+\subsection{The two prescribed windows}
+In the Gram-\(n\) slice \(ne_c=X_c^2\), so raw squared gaps must be
+divided by \(n\) to compute \(\Delta\). For \(0<\varepsilon\le1/(2000n^4)\)
+choose \(t=(1-1/(6n^2))\varepsilon/2\).
+Equation~\eqref{eq:packing-path} gives
+\(F\le(1-1/(6n^2))\varepsilon+100\varepsilon^2<\varepsilon\).
+The least raw squared gap is at least
+\[
+ \frac{2\varepsilon(1-1/(6n^2))}{3n^2-4}-200\varepsilon^2
+ >\frac{2\varepsilon}{3(n^2-1)} .
+\]
+Before subtracting the quadratic error, the excess over the right-hand
+side, divided by \(\varepsilon\), is
+\((1+1/n^2)/[(3n^2-4)(3n^2-3)]>1/(9n^4)\).
+
+For \(0<\varepsilon\le1/(1300n^2)\), choose
+\(t=\varepsilon/[2(1+101\varepsilon)]\).
+Then \(2t+400t^2<\varepsilon\), with slack at least
+\(\varepsilon^2/(1+101\varepsilon)^2\).
+The least raw squared gap is at least \(2t/U-800t^2\). Hence
+\[
+ \frac{\Delta}{U_n(\varepsilon)}
+ \ge \frac{n^2-1}{(3n^2-4)(1+101\varepsilon)}
+      -\frac{100(n^2-1)\varepsilon}{(1+101\varepsilon)^2}
+ >\frac13-\frac{101\varepsilon}{3}-\frac1{13}>\frac14 .
+\]
+Both choices are within the allowed \(t\)-interval. The strict inequalities
+and signs persist on an open subset of the component. Local rational
+density gives infinitely many projectively distinct rational solutions
+there. Positive denominator clearing and division by the content
+preserve all normalized quantities. Simultaneously permuting the two
+axes brings \(J_1\) to ordinary reversal while preserving \(J_0\).
+This proves both asserted floors at \(n\ge12\). The separate
+order-eight deduction uses the dyadic construction discussed in the
+coverage argument.

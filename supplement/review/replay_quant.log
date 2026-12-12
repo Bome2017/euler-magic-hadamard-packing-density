@@ -1,0 +1,17 @@
+sets=10668000 nonsingular=5045754 orbits=3742 max_tries=3
+refined=3742 worst=1465
+15ed8c1dbb55f5798e6a2c310dd90875e30920c5a361eb556f4c90df111b7ebf  original
+1544e6024a6da144e48d81d4efdb202d31cc26086316b723ac0584b5161563c5  refined
+PASS strict local arithmetic 3742
+PASS distinct orbits 3742 sum of sizes 5045754 independent basis count 5045754
+PASS all 28 deletions per block, strict pivot and chart, cubic derivative rank 15, 13 distinct points
+PASS generalized doubling block, 16 positive tiles, all deletions, propagation from (0, 3) (1, 4)
+PASS generalized doubling elliptic replay
+PASS generalized double order 24 exact real squared entries at 1/200, paired sums and prescribed gap
+PASS 3742 reordered blocks: rank 26 mod 101, deletion, auxiliary signs, marked tiles and elliptic replay
+PASS order 12 smooth cubic, chart, 13 distinct points
+PASS order 12 disjoint triple propagation on 66 edges
+PASS order 12 tangent span 64 mod 101
+PASS order 12 auxiliary matching [(0, 2, -1), (4, 6, 1), (8, 10, 1)] and exact tangent
+PASS end-to-end order 20 tangent, both diagonals, min gap and radius
+exit 0

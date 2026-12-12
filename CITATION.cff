@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+type: software
+title: "Universal Packing Bounds and Rational Density for Hadamard–Euler Matrices"
+message: "Cite the manuscript and identify the version or commit used to reproduce the finite certificates."
+version: "1.0.0"
+date-released: "2026-12-12"
+repository-code: "https://github.com/Bome2017/euler-magic-hadamard-packing-density"
+url: "https://github.com/Bome2017/euler-magic-hadamard-packing-density/releases/tag/v1.0.0"
+authors:
+  - family-names: Mehat
+    given-names: Sanjit Singh
+    affiliation: Independent Researcher
+preferred-citation:
+  type: report
+  title: "Universal Packing Bounds and Rational Density for Hadamard–Euler Matrices"
+  authors:
+    - family-names: Mehat
+      given-names: Sanjit Singh
+      affiliation: Independent Researcher
+  url: "https://github.com/Bome2017/euler-magic-hadamard-packing-density/releases/tag/v1.0.0"
+  year: 2026
+  version: "1.0.0"

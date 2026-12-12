@@ -1,0 +1,37 @@
+PASS generalized double order 16 exact real squared entries at 1/200, paired sums and prescribed gap
+  m 8 n 16 0.0s
+PASS generalized double order 16 exact real squared entries at 1/200, paired sums and prescribed gap
+  m 8 n 16 0.0s
+PASS generalized double order 24 exact real squared entries at 1/200, paired sums and prescribed gap
+  m 12 n 24 0.0s
+PASS generalized double order 24 exact real squared entries at 1/200, paired sums and prescribed gap
+  m 12 n 24 0.0s
+PASS generalized double order 32 exact real squared entries at 1/200, paired sums and prescribed gap
+  m 16 n 32 0.0s
+PASS generalized double order 32 exact real squared entries at 1/200, paired sums and prescribed gap
+  m 16 n 32 0.0s
+PASS generalized double order 40 exact real squared entries at 1/200, paired sums and prescribed gap
+  m 20 n 40 0.0s
+PASS generalized double order 40 exact real squared entries at 1/200, paired sums and prescribed gap
+  m 20 n 40 0.0s
+PASS generalized double order 48 exact real squared entries at 1/200, paired sums and prescribed gap
+  m 24 n 48 0.0s
+PASS generalized double order 48 exact real squared entries at 1/200, paired sums and prescribed gap
+  m 24 n 48 0.0s
+PASS generalized double order 64 exact real squared entries at 1/200, paired sums and prescribed gap
+  m 32 n 64 0.1s
+PASS generalized double order 64 exact real squared entries at 1/200, paired sums and prescribed gap
+  m 32 n 64 0.1s
+PASS generalized double order 16 exact real squared entries at 1/200, paired sums and prescribed gap
+  m 8 n 16 0.0s
+PASS generalized double order 24 exact real squared entries at 1/200, paired sums and prescribed gap
+  m 12 n 24 0.0s
+PASS generalized double order 32 exact real squared entries at 1/200, paired sums and prescribed gap
+  m 16 n 32 0.0s
+PASS generalized double order 40 exact real squared entries at 1/200, paired sums and prescribed gap
+  m 20 n 40 0.0s
+PASS generalized double order 48 exact real squared entries at 1/200, paired sums and prescribed gap
+  m 24 n 48 0.0s
+PASS generalized double order 64 exact real squared entries at 1/200, paired sums and prescribed gap
+  m 32 n 64 0.1s
+exit 0

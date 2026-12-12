@@ -1,0 +1,250 @@
+\section{Local density of rational projective points}\label{sec:density}
+
+Work in paired coordinates with \(J_0(i)=i\) and \(J_1(i)=i\mathbin{\mathrm{xor}}1\).
+Represent a positive real ray of scaled orthogonal matrices by its unique
+Gram-\(n\) point \(X\). Write \(\mathbb Z_{(p)}\) for the rationals whose
+reduced denominators are prime to \(p\). A rational ray has a rational lift \(Y\), a positive
+multiple of \(X\); the scalar normalizing \(Y\) need not be rational. Let
+\(\mathcal M\) be the Gram-\(n\) slice on which the two marked square sums
+equal \(n\).
+
+\begin{theorem}[Local rational density]\label{thm:density}
+Let \(N\) be one of the certified sign representatives of order \(n\ge12\):
+at twelve take the separately checked representative, and at the larger
+orders take any exterior completion of a certified leading block, including
+the certified block for generalized doubles. Set
+\[
+ \mathcal B_N=\{X\in\mathcal M:\ \|X-N\|_{\max}<1/100\}.
+\]
+This is a smooth manifold of dimension \(\binom n2-2\).
+In the connected component of \(N\) in \(\mathcal B_N\), the rays with a
+lift \(Y\in M_n(\mathbb Z_{(p)})\) satisfying \(Y\equiv N\pmod p\) are
+dense. Every nonempty relatively open subset of that component contains
+infinitely many such rays.
+Here \(p=1\,000\,000\,009\) for the leading-block certificates and
+\(p=1\,000\,000\,007\) at twelve.
+\end{theorem}
+
+\subsection{The gradient tests and their stability}
+Use upper-triangle coordinates on real skew matrices; the inner product is
+\(\langle A,K\rangle=\sum_{i<j}A_{ij}K_{ij}\).
+The derivative of the \(b\)-th marked sum at \(X\) along \(KX\) is
+\(4\langle f_b,K\rangle\), where
+\[
+ (f_b)_{ij}=\tfrac12
+ \bigl(X_{i,J_b(i)}X_{j,J_b(i)}-X_{j,J_b(j)}X_{i,J_b(j)}\bigr).
+\]
+For an edge \(e=\{i,j\}\) oriented by \(i<j\), write
+\(v_e=((f_0)_e,(f_1)_e)\). Consider a variable skew form \(B\) satisfying
+\begin{equation}\label{eq:disjoint-triples}
+ \det\begin{pmatrix}v_e&B_e\\ v_f&B_f\\ v_g&B_g\end{pmatrix}=0
+ \qquad(e,f,g\ \text{pairwise vertex-disjoint}).
+\end{equation}
+Two disjoint local edges have \(\det(v_e,v_f)\ne0\). Subtract the unique
+linear combination of \(f_0,f_1\) that agrees with \(B\) on them. Whenever
+two already zero edges are disjoint and have independent \(v\)'s,
+\eqref{eq:disjoint-triples} forces zero on every edge disjoint from both.
+For each of the 3,742 refined blocks the propagation reaches all 28
+local edges. The independent rank test gives 26 pivots modulo 101;
+the two independent forms themselves span the nullspace.
+The deletion certificate leaves two disjoint independent edges after
+removing any two local vertices. An edge meeting the exterior uses
+at most one local vertex, so a further application of
+\eqref{eq:disjoint-triples} forces zero on it. The generalized doubling
+block passes the same propagation and deletion tests. At twelve the two
+starting edges have indices \(0,22\) in the lexicographically ordered
+upper triangle (indices start at zero); propagation reaches all 66 edges.
+
+At \(N\), each gradient entry is in \(\{-1,0,1\}\). Within the box, each
+entry changes by at most \(\delta=2/100+1/100^2\), from the product
+formula. A determinant \(\det(v_e,v_f)\) changes by at most
+\(4\delta+2\delta^2<1\). Every nonzero integer minor used in the
+propagation and deletion therefore stays nonzero. Thus
+\eqref{eq:disjoint-triples} has exactly the solutions
+\(B\in\operatorname{span}(f_0,f_1)\) throughout the box. This explicit
+radius uses the propagation witness. Since the two marked gradients are
+independent, the implicit function theorem on the scaled orthogonal
+group gives the asserted smoothness and the tangent space
+\(\{KX:\langle f_0,K\rangle=\langle f_1,K\rangle=0\}\).
+
+\subsection{Conjugated triples span the whole tangent space}
+The certified integral frame consists of three skew matrices \(T_i\)
+that anticommute in pairs and have common square \(-hI\), \(h>0\).
+In orders \(16+4r\), the inherited frame has \(h=(5510p)^4\), and
+modulo \(p\) all three matrices are supported in the leading eight
+coordinates. At twelve the frame is the direct sum of three quaternionic
+four-planes, conjugated by an integral product \(P\) of two scaled
+reflections; \(h\) is the square of the common squared row length of
+\(P\). The supplement specifies those vectors and replays the integral
+relations and the small-order arithmetic explicitly.
+
+For an integral skew matrix \(Z\), set
+\[
+ k=\det(I+pZ),\quad C=(I-pZ)\operatorname{adj}(I+pZ),\quad
+ U_i=CT_iC^t .
+\]
+The matrix \(C/k\) is a real special orthogonal Cayley transform,
+\(k\equiv1\), \(C\equiv I\pmod p\), and the \(U_i\) have common square
+\(-h'I\) with \(h'=hk^4\). At a real point \(X\) in the box, set
+\(a_b=(\langle f_b,U_i\rangle)_{i=1}^3\).
+The skew matrix \(D_Z=\sum_i(a_0\times a_1)_iU_i\) is tangent in
+the sense that \(D_Z X\in T_X\mathcal M\).
+
+Suppose \(B\) annihilates every \(D_Z\) on the grid with upper-triangle
+entries of \(Z\) in \(\{0,\ldots,6n\}\). Then the determinant whose rows
+are \(a_0,a_1,(\langle B,U_i\rangle)_i\) vanishes on that grid. Each
+entry of \(C\) has degree at most \(n\), so the determinant is a polynomial
+of degree at most \(6n\). Successive univariate interpolation gives its
+identical vanishing. Removing the nonzero scalar factors in the real
+Cayley chart gives vanishing for all conjugations of \(T_i\) near the
+identity, then on \(\mathrm{SO}(n)\) by real analyticity and connectedness.
+
+Fix any disjoint edges \(e,f,g\). For \(I_j=T_j/\sqrt h\), the product
+\(I_1I_2I_3\) is a symmetric involution commuting with the three
+operators. On each eigenspace \(I_3=\pm I_1I_2\); a unit vector \(v\)
+and \(I_1v,I_2v,I_1I_2v\) form an orthonormal invariant four-plane.
+Its orthogonal complement is invariant. Decompose by iteration and
+place \(e,f,g\) in three separate planes, sending their endpoints in
+plane \(j\) to \(v,I_jv\). The generator entries vanish across planes,
+and at the distinguished edge only generator \(j\) is nonzero. A sign
+on an unused coordinate gives determinant one for the change of basis.
+
+Conjugate further by diagonal signs \(\operatorname{diag}(s_i)\) with
+\(\prod_i s_i=1\). By Cauchy--Binet the evaluation determinant is the sum
+over triples of edges of the form-evaluation minor times the generator
+minor. Its sign character is the product of the \(s_i\) at the
+odd-degree vertices. Average against the character on the six specified
+endpoints. Two subsets give the same character precisely when equal or
+complementary. For the specified set a surviving triple must perfectly
+match the six vertices; the block-diagonal generators force the three
+chosen edges. Its generator minor is a signed unit. For \(n\ge16\) the
+complement has more than six vertices. For \(n=12\) it consists of the
+two spare coordinates in each of the three planes. The only possible
+contribution from it uses these three spare pairs. Interchange two
+entire spare pairs, respecting their internal orientations. This is an
+even permutation fixing all six designated endpoints. The coefficient
+minor of the forms on the spare edges stays fixed, while two rows of
+their generator minor are interchanged. Adding the two averages cancels
+that contribution and preserves twice the designated one. Since the
+evaluation determinant was identically zero, the designated minor
+vanishes. This proves \eqref{eq:disjoint-triples} for \(B\) at both
+ranges of orders.
+
+The preceding propagation now gives
+\(B\in\operatorname{span}(f_0,f_1)\); conversely these two forms
+annihilate every contraction. By taking annihilators, the finite
+collection of \(D_ZX\) spans \(T_X\mathcal M\). A basis of
+\(d=\binom n2-2\) contracted moves can therefore be chosen at every \(X\)
+in the box.
+
+\subsection{One rational move, preserving reduction}
+Start with a rational lift \(Y\equiv N\pmod p\) over \(\mathbb Z_{(p)}\),
+of Gram scalar \(\gamma_Y\). For a grid frame the matrix
+\((zI+\sum_i x_iU_i)Y\) has Gram scalar
+\(\gamma_Y(z^2+h'x^tx)\). Subtracting this scalar from each marked sum
+of squares gives the two homogeneous equations
+\[
+           2z\,d_b(x)+q_b(x)=0\qquad(b=0,1)
+\]
+with \(d_b(x)=2\sum_i\langle f_b(Y),U_i\rangle x_i\) and \(q_b\)
+quadratic. Their constant-in-\(x\) terms cancel. All coefficients lie in
+\(\mathbb Z_{(p)}\): the scalar \(\gamma_Y\) can be read from the norm
+of any row. Since \(Y\equiv N\) and \(C\equiv I\), their reductions
+are precisely the certified coefficients for \(N\) with its original
+frame. At \(n\ge16\) the linear and quadratic observations depend only on
+the leading block modulo \(p\), and \(h'\equiv0\). In particular this
+comparison holds even if \(p\mid n\).
+
+Identify linear forms with their coefficient vectors. With
+\(w=d_0\times d_1\), form
+\[
+ f(x)=q_0(x)d_1(x)-q_1(x)d_0(x),\qquad E:\ f=0,\qquad O=[w].
+\]
+In the residue field the witnesses give \(w\ne0,\ q_0(w)\ne0\).
+The products of the three quadratic partials of \(f\) with the six
+quadratic monomials span the entire 15-dimensional space of quartics.
+Hence no common projective zero of the partials exists over the
+algebraic closure: it would annihilate every quartic. A full-rank
+minor is a unit over \(\mathbb Z_{(p)}\), so the generic fiber is smooth
+as well. The nonzero reduction gives a flat projective plane cubic
+over this ring; its smooth geometric fibers and section \(O\) give
+an elliptic curve with good reduction. In the affine coefficient
+chart \(z=1\) the local inverse to projection onto directions is
+\begin{equation}\label{eq:density-inverse}
+        y=-2\,\frac{d_0(x)}{q_0(x)}x .
+\end{equation}
+It is regular at \(O\), sends \(O\) to zero, and has derivative a
+nonzero multiple of \(w\) there:
+\(\nabla f(w)=q_0(w)d_1-q_1(w)d_0\) and \(d_0\) is independent
+of this gradient.
+
+Write \(P*Q\) for residual intersection with the chord, using the
+tangent for equal points. The hyperplane-section divisor shows that
+addition with identity \(O\) is \((P*Q)*O\). The rational point
+\(T=O*O\) reduces to the certified residual point. Indeed choose a
+tangent vector \(v\) independent of \(w\) modulo \(p\), using
+\(\nabla f(w)\times e_i\) for a suitable \(i\). On the tangent line
+\[
+ f(sw+tv)=t^2\bigl(s\,\nabla f(v)^tw+t f(v)\bigr).
+\]
+The last two coefficients cannot both vanish modulo \(p\) since a
+smooth plane cubic has no line component. The residual point thus
+specializes to the residual point of the reduced tangent. Addition
+respects good reduction \cite{Silverman}. The certified thirteen
+points \(O,T,\ldots,12T\) are distinct modulo \(p\); Mazur's torsion
+theorem \cite{Mazur} gives infinite rational order for \(T\).
+The point \(2\#E(\mathbb F_p)T\) reduces to \(O\) and lies in the real
+identity circle (the component group has order at most two
+\cite{Husemoller}). Its cyclic subgroup is infinite and therefore
+dense in that circle. All these multiples have projective coordinates
+over \(\mathbb Z_{(p)}\) reducing to \(O\); choose a unit coordinate to
+normalize them. Formula~\eqref{eq:density-inverse} then gives
+\(y\in p\mathbb Z_{(p)}^3\). Hence the rational lift
+\((I+\sum_i y_iU_i)Y\) again reduces to \(N\). This is what permits
+a subsequent move at the new base.
+
+\subsection{The two inverse-function steps}
+Let \(\mathcal C\) be the relative closure in \(\mathcal B_N\) of the
+rays admitting the specified rational lifts. Fix \(X\in\mathcal C\)
+and select the \(d\) frames giving a tangent basis there. For each frame
+the two linear coefficient rows are independent. In the chart \(z=1\),
+take as parameter \(t\) a coordinate \(y_i\) whose cross-product entry
+is nonzero, and solve the two marked equations for the other two
+coordinates. The implicit function theorem, with the real starting
+matrix as a parameter, gives a smooth short move, on a common open
+interval for all nearby bases. The move at \(t=0\) fixes the base.
+Its derivative after Gram normalization is a nonzero multiple of the
+chosen contracted tangent: the derivative of \(1+h'y^ty\) at zero
+vanishes. Scaling the starting matrix by a positive constant multiplies
+both equations by its square and leaves this real coefficient move
+unchanged.
+
+For any qualifying rational starting ray in this neighborhood, its
+entire short real move belongs to \(\mathcal C\). To see this for a
+fixed such base, \(y(t)\mapsto[y(t)]\) for \(t\ne0\) projects the move
+to its smooth cubic. This arc extends to \(O\) at zero by the derivative
+calculation. It lies in the identity component. The inverse
+\eqref{eq:density-inverse} agrees away from the finitely many points
+with \(q_0=0\). Indeed \(q_0(O)\ne0\) excludes a whole cubic
+component; the marked equations determine the scale at each nonzero
+image. The only common projective zero of the two linear forms is
+\(O\), where \(q_0\ne0\). Consequently \([y(t)]\) determines \(y(t)\)
+for \(t\ne0\), and an exceptional projected point cannot occupy any
+interval of parameters. Density of the preceding multiples and
+continuity therefore approximate the move throughout, including those
+exceptions by limits. The nearby rational rays can vary: a uniform
+real lower bound for \(q_0(w)\) as they approach \(X\) is unnecessary.
+
+Now approximate each nearby base in \(\mathcal C\) by such rational
+rays. Smooth dependence of the real moves on the base and relative
+closedness show that the moves preserve \(\mathcal C\) locally, after
+shrinking the parameter and base neighborhoods inside the box. Compose
+the \(d\) moves in order from \(X\). The derivative with respect to
+each parameter at the all-zero tuple is its selected tangent, since
+the zero-time maps at all subsequent stages are the identity. The
+inverse function theorem on the \(d\)-dimensional manifold places a
+whole relative neighborhood of \(X\) in \(\mathcal C\). Thus
+\(\mathcal C\) is open and closed in the box and contains \(N\);
+it contains the connected component of \(N\). Since \(d>0\), removing
+finitely many rays from any nonempty relatively open set leaves a
+nonempty relatively open set. This proves Theorem~\ref{thm:density}.

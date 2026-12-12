@@ -1,0 +1,169 @@
+\section{Uniform near-optimality for generalized doubles}\label{sec:doubles}
+
+Suppose \(n=2m\ge16\) and the class contains a sign matrix
+\[
+ \begin{pmatrix} B&C\\ B&-C\end{pmatrix}
+\]
+with \(B,C\) sign Hadamard matrices of order \(m\). The two halves may
+be chosen independently. We construct one representative that works
+for all \(0<\varepsilon\le1/200\).
+
+Pair corresponding rows of the two block rows and pair columns within
+each half. Every tile then has sign product \(+1\). Fix the first four
+row pairs. In each half make its first row positive by column signs.
+If the signs on the next three rows are \(u,v,w\), orthogonality gives
+their eight pattern counts as \((m+Duvw)/8\), where \(D\) is the sum
+of the triple products. Indeed the other six nonconstant coefficients
+of the three-bit character expansion vanish. The more frequent parity
+supplies one column of each of four patterns. Change a row sign if needed
+to make that parity even, and order the columns as in the standard
+four-row Walsh matrix. Row-sign changes in the two halves can be
+chosen independently: negating a row pair changes both halves, and
+swapping its two rows changes only the second half. Bring each half's
+four selected columns to the first eight positions, in two pairs from
+each half; keep later pairings inside their own halves. The leading block
+has entries \((-1)^{\operatorname{popcount}(i\mathbin{\&}j)}\), with
+rows indexed in the order \(0,4,1,5,2,6,3,7\) and columns \(0,\ldots,7\).
+Here \(\operatorname{popcount}(i\mathbin{\&}j)\) counts shared set bits.
+The fixed-block checks in the supplement establish all local deletion,
+propagation and strict arithmetic conditions for this ordering. They
+supply precisely the density hypothesis needed below. The negative marked
+tiles used in Section~\ref{sec:packing} play no role on these doubles.
+
+Write \(l_r=2r+1\) for \(0\le r<m\). Put
+\(a_r=2m(1+\varepsilon)l_r\) and
+\(\lvert b_r\rvert=l_{r\mathbin{\mathrm{xor}}1}\). For marked tile
+\(\left(\begin{smallmatrix}x&y\\z&w\end{smallmatrix}\right)\) in pair \(r\),
+choose \(\operatorname{sgn}(b_r)=(-1)^r yz\). Use the small-branch row
+and column rotations with double-angle sines \(ta_r,tb_c\), transposing
+the column rotation on the right. Increase \(t\) from zero to
+\[
+ \lambda=\frac{\varepsilon}{(n^2-1)(1+\varepsilon)} .
+\]
+Every tile is a sign outer product. Its squared entries are exactly
+\((1\pm ta_r)(1\pm t|b_c|)\), with all four sign choices.
+On a marked tile the first-degree terms cancel in both marked sums.
+The main sum gains \(2t^2 yz\,a_rb_r\) and the paired sum loses the same
+amount. The fine-label swap and the alternating sign cancel these
+products between \(r=2j\) and \(r=2j+1\) for each \(j\).
+Thus the entire real path satisfies both marked identities.
+
+Set \(A=2m(1+\varepsilon)(2m-1)\), \(D=2m-1\). Since
+\(\lambda A<\varepsilon\) and \(\lambda D<1\), the rotations exist
+throughout the specified interval. Along the path,
+\[
+ |X_{ij}^2-1|\le \lambda(A+D+\lambda AD)
+ <\lambda(A+(1+\varepsilon)D)=\varepsilon .
+\]
+Every entry retains its initial sign. Its distance from that sign
+is less than \(\varepsilon\), so the path stays in the certified smooth
+box. At the endpoint, fix a signed coarse label. Its signed fine labels
+run exactly once through the odd progression from \(-D\) to \(D\).
+The within-group raw squared gaps are at least
+\(2\lambda(1-\lambda A)>2\lambda(1-\varepsilon)\).
+Adjacent coarse centers differ by \(4m(1+\varepsilon)\lambda\), whereas
+each group's radius is at most \((1+\varepsilon)\lambda D\). Gaps between
+groups are therefore at least \(2(1+\varepsilon)\lambda\).
+Dividing the least raw gap by \(n\) gives
+\begin{equation}\label{eq:doubled-floor}
+  F<\varepsilon,\qquad
+  \frac{\Delta}{U_n(\varepsilon)}>\frac{1-\varepsilon}{1+\varepsilon}.
+\end{equation}
+The strict margins pass to infinitely many projectively distinct
+primitive integer solutions by local rational density. The row weights
+contain the factor \(1+\varepsilon\) to preserve the intergroup spacing
+throughout this dimension-independent tolerance range. At its endpoint
+the guarantee exceeds \(199/201\).
+
+\section{An exact linear criterion for limiting optimality}\label{sec:optimum}
+
+Fix a sign Hadamard matrix \(N\) with two specified transversals and write
+\(q=n^2\). On cells \(c=(i,j)\) define a real vector space of slopes by
+\begin{equation}\label{eq:linear-slopes}
+ W=N\circ s,\qquad WN^t+NW^t=0,\qquad
+ \sum_i s_{i,J_b(i)}=0\quad(b=0,1).
+\end{equation}
+For each ordering \(c_1,\ldots,c_q\) solve the linear program
+\[
+ \max g,\qquad
+ s\ \text{satisfies \eqref{eq:linear-slopes}},\quad
+ |s_c|\le1,\quad g\ge0,\quad
+ s_{c_{j+1}}-s_{c_j}\ge g\quad(1\le j<q).
+\]
+Let \(g_*(N)\) be the largest of the finitely many optima. Each program
+is feasible at zero, bounded, and rational.
+
+\begin{theorem}[Limiting packing at a fixed density label]\label{thm:lp}
+For a certified smooth density label \(N\), let \(R_N(\varepsilon)\)
+be the supremum of \(\eta_\varepsilon\) over projective rational
+Euler magic solutions with signs \(N\) and \(F<\varepsilon\).
+Then
+\[
+ \lim_{\varepsilon\downarrow0}R_N(\varepsilon)
+ =\frac{q-1}{2}g_*(N).
+\]
+This limit is one exactly when some permutation of the centered
+odd progression \(-(q-1),-(q-3),\ldots,q-1\) satisfies
+\eqref{eq:linear-slopes}. At any sign label the same linear programs
+give an upper bound for every subsequential limiting efficiency.
+\end{theorem}
+
+\paragraph{Necessity at a fixed label.}
+Along any sequence of prescribed tolerances \(\varepsilon\downarrow0\)
+and real solutions with signs \(N\) and \(F<\varepsilon\), take positive
+Gram-\(n\) representatives \(X\). The arrays
+\((X_c^2-1)/\varepsilon\) belong to \([-1,1]^q\).
+After passing to a subsequence they converge to \(s\), and
+\((X-N)/\varepsilon\longrightarrow N\circ s/2\). Differentiating by
+these difference quotients in the Gram and marked equations gives
+\eqref{eq:linear-slopes}. Moreover
+\[
+ \frac{\Delta}{U_n(\varepsilon)}
+ =\frac{q-1}{2}\min_{c\ne c'}\left|
+       \frac{X_c^2-1}{\varepsilon}-\frac{X_{c'}^2-1}{\varepsilon}\right|.
+\]
+Sorting the limiting array shows that every subsequential efficiency
+limit is at most \((q-1)g_*(N)/2\). This direction uses only the
+equations and remains valid at a singular label.
+
+\paragraph{Sufficiency at a certified smooth density label.}
+At such an \(N\), the linearized equations give the tangent space
+in the positive Gram-\(n\) slice. Choose an optimal \(s\) and a smooth
+arc tangent to \(N\circ s/2\), so its raw squared entries have expansion
+\(1+t s_c+O(t^2)\). For the representatives under consideration the
+constructions above give positive gaps when the respective packing
+hypotheses hold. More generally if \(g_*=0\), the upper bound already
+forces zero efficiency wherever solutions are present. For \(g_*>0\)
+take \(t=(1-\sqrt{\varepsilon})\varepsilon\). The margin of order
+\(\varepsilon^{3/2}\) dominates the quadratic error. Approximate the
+endpoint by a projective rational point in the component to within
+\(O(\varepsilon^2)\) in the Gram-\(n\) chart. This preserves the window
+and gives a least raw squared gap \(t g_*+O(\varepsilon^2)\).
+Thus on every sufficiently small window a rational solution can have
+efficiency tending to \((q-1)g_*(N)/2\); the upper bound proves equality
+for the limiting optimal rational efficiency.
+
+In a vector in \([-1,1]^q\) the largest possible minimum gap is
+\(2/(q-1)\), with equality only when the endpoints are \(-1,1\) and
+all gaps are equal. Consequently limiting efficiency one requires a
+permutation of
+\[
+  -(q-1),\;-(q-3),\;\ldots,\;q-3,\;q-1
+\]
+satisfying \eqref{eq:linear-slopes}. At a certified smooth density label
+this condition is also sufficient, by dividing the displayed slopes by
+\(q-1\). It is a feasibility test at the given label.
+
+For completeness, an infeasible progression gives an explicit strict
+loss. After dividing the diagonal Gram equations by two, the constraint
+matrix of each program in the \(q+1\) variables \((s,g)\) is integral
+and each row has Euclidean norm at most \(\sqrt{2n}\). At a maximizing
+vertex Cramer's rule and Hadamard's determinant bound give a denominator
+for \(g_*\) no greater than \((2n)^{(q+1)/2}\). If the upper bound on
+efficiency is below one, the loss is at least
+\(1/[2(2n)^{(q+1)/2}]\). This finite criterion imposes no requirement
+to enumerate all cell orders in the present computations. A negative
+tile forces repetition for the specific two-layer construction at that
+pairing; deciding progression feasibility in every labeling of an
+arbitrary class is a separate question. Pointwise limiting feasibility
+alone supplies no uniform tolerance interval.

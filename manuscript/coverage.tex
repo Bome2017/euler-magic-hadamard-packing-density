@@ -1,0 +1,133 @@
+\section{Why every Hadamard class is covered}\label{sec:coverage}
+Use working diagonals \(J_0(i)=i\) and \(J_1(i)=i\mathbin{\mathrm{xor}}1\).
+Simultaneously sending \(2j,2j+1\) to \(j,n-1-j\) on both axes gives
+the ordinary main and reversal diagonals in \eqref{eq:euler}.
+The final change of coordinates applies also to every approximant.
+Before fixing these diagonals we may select an equivalent flat label.
+
+\paragraph{Extraction at orders at least sixteen.}
+Choose four rows of \(H\); use column signs to make the first all plus.
+Let \(m(u,v,w)\) count columns with remaining signs \((u,v,w)\).
+Orthogonality makes every singleton and every pair coefficient in the
+Walsh expansion of \(m\) vanish. Hence \(m=(n+Cuvw)/8\), with
+\(C=\sum m(u,v,w)uvw\). On the more frequent parity each of the four
+patterns has at least \(n/8\ge2\) copies. Select two columns of each.
+On these eight columns the chosen rows form an \(H_4\) with every
+column doubled. Their row span is the four-dimensional pair-constant
+subspace. The eight \emph{full} columns are independent; their four
+half-differences are independent and vanish on the chosen rows. Select
+a nonzero minor of order four from the remaining rows of this difference
+matrix. The four added rows are independent modulo the pair-constant
+subspace, so the eight-square block is nonsingular.
+
+\paragraph{A finite cover and its strengthened representatives.}
+Encode signs in an eight-letter row as a byte with minus encoded by one.
+Take the smaller of a byte and its complement, implementing a row sign.
+Up to the local pair order the four doubled rows are \(0,15,51,60\).
+The four added rows form an unordered four-subset of the 128 normalized
+words. The original finite cover \cite{Equivalence} counts precisely
+those subsets whose four half-difference vectors are independent.
+Permute column pairs, swap columns within pairs, and apply common
+column signs on pairs from even-weight four-sign words modulo negation.
+These \(24\cdot16\cdot4\) transformations preserve the doubled rows up
+to row equivalence. The supplementary replay checks the disjoint orbit
+minima and their sizes. An independent census counts by the 40 nonzero
+ternary lines in four coordinates up to sign: sum the products of line
+multiplicities over all bases of four lines.
+\[
+\begin{array}{lr}
+\text{four-subsets examined}&10{,}668{,}000\\
+\text{nonsingular sets, by enumeration and by the basis count}&5{,}045{,}754\\
+\text{disjoint covering orbits}&3{,}742
+\end{array}
+\]
+
+For each orbit, take the originally certified ordered block. Swap
+columns 1 and 2 (zero-based), then permute its eight rows. The replay
+compares each output with its corresponding input and tests all the
+following properties on the \emph{same} reordered block. In the edge
+notation of Section~\ref{sec:density}, write
+\(F_e,G_e\) for the two half-gradients. A marked tile consists of one
+adjacent row pair and the column pair with the same index.
+\begin{enumerate}
+\item After deletion of any two local vertices there are disjoint surviving
+edges \(e,f\) with \(F_eG_f-F_fG_e\ne0\). The disjoint-triple equations
+in the 28 edge coordinates have rank 26 modulo 101. The propagation
+check certifies this by successively forcing coordinates from two
+independent pivots. Section~\ref{sec:density} explains why propagation,
+as distinct from a modular rank at a single point, persists in a real box.
+\item At least three of the four marked tiles have negative sign product.
+If exactly three are negative, one of their row pairs also has a
+negative tile in the column pair of the remaining marked tile.
+Choosing one active vertex in each of the four local pairs and a
+signed matching on the four active vertices realizes every integer
+in \([-2,2]\) as the signed sum of \(F_e+G_e\) on its two edges.
+\item The integral three-generator frame of \cite{SkewRelease,Equivalence}
+has skew, pairwise anticommuting operators of common square
+\(-(5510p)^4 I\), \(p=1{,}000{,}000{,}009\), for \(n=16+4r\).
+Its reductions are supported on the leading eight coordinates and
+independent of \(r\). The strict finite arithmetic check there verifies
+the pivot and inverse chart, a squarefree determinant pencil of degree
+four, and thirteen distinct elliptic points. A second computation on
+the same block checks smoothness from the rank-15 cubic-derivative test.
+\end{enumerate}
+There are \(3{,}742\binom82=104{,}776\) deletion tests on the refined
+stream. All \(3{,}742\) refinements satisfy the geometric, tile and
+arithmetic predicates. Only the resulting local coordinates enter the
+arithmetic reduction because both \(J_b\) preserve the eight positions.
+Every row and column operation above extends to the full matrix. Thus
+the extracted block in \emph{any} full \(H\) can be put in an ordering
+passing all tests together. This reasoning neither assumes invariance
+of the arithmetic test under permutation of the block alone nor needs
+a classification of large Hadamard matrices.
+
+\paragraph{Order twelve.}
+There is a single ordinary Hadamard equivalence class at orders 12 and
+8; elementary reductions appear in \cite{Equivalence}. At 12 the
+supplement tests the explicit flat matrix and integral frame in
+\texttt{small.py}, with \(p=1{,}000{,}000{,}007\). The Gram and
+anticommutation identities hold integrally. Propagation reaches all
+66 edges, and a separate modular calculation gives tangent rank 64.
+The smooth cubic, unit chart and thirteen distinct points are checked
+at this prime. All six marked tiles are negative. The signed edges
+\((0,2,-1),(4,6,+1),(8,10,+1)\) give the required vanishing combined
+sum. This certificate supplies one label for both universal estimates.
+
+\paragraph{Order eight: the exact Paper IV input.}
+Paper~IV, Theorem~1.1, p.~1, asserts that for \(N=2^k,\ k\ge3\),
+\(0<\varepsilon<1\), a rational orthogonal \(Q\) satisfies \(F(Q)<\varepsilon\),
+\(\sum_x Q_{x,x\mathbin{\mathrm{xor}}c}^2=1\) for every \(c\), and
+\begin{equation}\label{eq:iv-bound}
+ \eta_\varepsilon(Q)>
+ (1-\varepsilon)(1-\varepsilon/2)
+ \exp\!\left[-10(64/63)^2\varepsilon/(1-\varepsilon)\right].
+\end{equation}
+Use \(k=3\), \(c=0,7\) in binary index order \cite{PaperIV}.
+Both of our tolerance ranges are contained in \(0<\varepsilon<1/1000\)
+at this order. As \(10(64/63)^2<11\) and \(e^{-x}\ge1-x\),
+the right side of \eqref{eq:iv-bound} exceeds
+\((999/1000)(1999/2000)(1-11/999)>1/3\).
+For the fixed representative and multiplicity, use also the actual
+proof of Theorem~1.1 (Lemma~2.1 and the rational circle charts on p.~4).
+Its real signed-shift circuit tends to the normalized Walsh matrix as
+the scheduled angles tend to zero. In Paper~IV, equation~(3) and Lemma~3.1 (p.~3), the entry multiplier
+relative to each Walsh entry is positive throughout the angle box,
+including its cosine normalization. Thus the Walsh signs persist.
+Every nearby angle tuple preserves XOR balance. At odd bit dimension
+the first angle is represented as \(\pi/4+2\arctan t\) and the remaining
+ones as \(2\arctan t_j\); the first rotation cancels the irrational Walsh
+normalization. Rational chart parameters are dense. Inside the open set
+of strict inequalities, hold the other parameters fixed at rational
+values and vary one rational parameter in a small interval. Its rotation
+acts nontrivially on an invertible product, giving infinitely many distinct
+orthogonal matrices, also distinct projectively on a sufficiently small arc.
+Clearing denominators and dividing by the content gives primitive integer
+solutions with the same normalized squares. Thus the single Walsh label
+covers the sole order-eight class; no full-manifold density statement at
+order eight is being used.
+
+For completeness, sign Hadamard matrices of order above two have order
+divisible by four: normalize one row to plus and count the four sign
+patterns of the next two using orthogonality. The three cases above exhaust
+the orders in Theorem~\ref{thm:universal}. The eight-clique lemma and the
+separate four-form condition (Lemma~S) play no role in this coverage.
